@@ -72,7 +72,7 @@ export const ProfilePage = () => {
   return <div className="min-h-screen bg-[#FAFAF9] dark:bg-stone-950 text-stone-900 dark:text-stone-100">
     <Navbar />
     <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-700 px-6 py-8 sm:p-10 text-white shadow-xl">
+      <section className="relative overflow-hidden rounded-3xl bg-emerald-900 px-6 py-8 sm:p-10 text-white shadow-sm">
         <div className="relative flex flex-col sm:flex-row gap-6 sm:items-center">
           <button onClick={() => uploadRef.current?.click()} className="group relative h-24 w-24 shrink-0 overflow-hidden rounded-3xl border-2 border-white/60 bg-emerald-950 text-3xl font-black shadow-lg" aria-label="Change profile picture">
             {avatar ? <img src={avatar} alt="Profile" className="h-full w-full object-cover" /> : initialsFor(user?.name)}

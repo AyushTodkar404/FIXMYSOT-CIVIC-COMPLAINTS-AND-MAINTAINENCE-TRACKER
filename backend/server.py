@@ -5,7 +5,9 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
+from collections import defaultdict
 from fastapi import FastAPI, APIRouter, HTTPException, Request, Response, UploadFile, File, Depends
+from fastapi.responses import JSONResponse
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field, ConfigDict, EmailStr
@@ -1021,6 +1023,9 @@ async def get_comments(issue_id: str, current_user: dict = Depends(get_current_u
 # ==================== VOICE TRANSCRIPTION ====================
 @api_router.post("/voice/transcribe")
 async def transcribe_voice(file: UploadFile = File(...), current_user: dict = Depends(get_current_user)):
+    api_key = os.environ.get("OPENAI_API_KEY", "")
+    if not api_key or api_key == "dummy-key-for-now":
+        raise HTTPException(status_code=503, detail="Voice transcription service is not configured")
     try:
         # Enforce max 10MB audio size to prevent memory exhaustion DoS
         MAX_AUDIO_SIZE = 10 * 1024 * 1024
@@ -1044,7 +1049,7 @@ async def transcribe_voice(file: UploadFile = File(...), current_user: dict = De
         raise
     except Exception as e:
         logger.error(f"Voice transcription error: {str(e)}")
-        raise HTTPException(status_code=500, detail=f"Transcription failed: {str(e)}")
+        raise HTTPException(status_code=500, detail="Voice transcription failed")
 
 # ==================== NOTIFICATION ENDPOINTS ====================
 def serialize_notification(doc: dict) -> dict:
@@ -1250,7 +1255,8 @@ async def database_diagnostics(current_user: dict = Depends(get_current_user)):
             "status": "operational"
         }
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Database diagnostic query failed: {str(e)}")
+        logger.error(f"Database diagnostic query failed: {e}")
+        raise HTTPException(status_code=500, detail="Database diagnostic query failed")
 
 # ==================== ADMIN SEEDING & DATABASE INITIALIZATION ====================
 async def init_db_and_admin():
@@ -1303,6 +1309,31 @@ async def init_db_and_admin():
 # Include router
 app.include_router(api_router)
 
+# Lightweight per-IP sliding-window rate limiter for auth endpoints
+_auth_rate_buckets: Dict[str, List[float]] = defaultdict(list)
+_AUTH_RATE_PATHS = {"/api/auth/login", "/api/auth/register", "/api/auth/admin"}
+
+@app.middleware("http")
+async def security_and_rate_limit_middleware(request: Request, call_next):
+    if request.method == "POST" and request.url.path in _AUTH_RATE_PATHS:
+        client_ip = (request.headers.get("X-Forwarded-For") or "").split(",")[0].strip() or (request.client.host if request.client else "unknown")
+        now = time.monotonic()
+        bucket = [t for t in _auth_rate_buckets[client_ip] if now - t < 60.0]
+        if len(bucket) >= 30:
+            _auth_rate_buckets[client_ip] = bucket
+            return JSONResponse(status_code=429, content={"detail": "Too many authentication requests. Please try again shortly."})
+        bucket.append(now)
+        _auth_rate_buckets[client_ip] = bucket
+
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "geolocation=(self), microphone=(self), camera=(self)"
+    if is_cookie_secure():
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    return response
+
 # CORS: accept both loopback aliases during local development.
 frontend_origin = os.environ.get("FRONTEND_URL", "http://localhost:3000")
 allowed_origins = list({
@@ -1314,6 +1345,6 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization", "X-Requested-With"],
 )

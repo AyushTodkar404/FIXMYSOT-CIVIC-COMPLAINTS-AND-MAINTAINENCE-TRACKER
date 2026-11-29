@@ -33,25 +33,25 @@ export const STATUS_METADATA = {
   },
   'Assigned': {
     label: 'Assigned',
-    colorClass: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
-    dotColor: 'bg-indigo-500',
-    hexColor: '#6366F1',
+    colorClass: 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/30',
+    dotColor: 'bg-slate-600',
+    hexColor: '#475569',
     icon: (size = 18, weight = "duotone") => <PhosphorIcons.UserPlus size={size} weight={weight} />,
     description: 'Assigned to municipal department/engineer.'
   },
   'Inspection Scheduled': {
     label: 'Inspection Scheduled',
-    colorClass: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30',
-    dotColor: 'bg-purple-500',
-    hexColor: '#9333EA',
+    colorClass: 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30',
+    dotColor: 'bg-amber-600',
+    hexColor: '#D97706',
     icon: (size = 18, weight = "duotone") => <PhosphorIcons.Calendar size={size} weight={weight} />,
     description: 'Field inspection date scheduled.'
   },
   'Inspection Completed': {
     label: 'Inspection Completed',
-    colorClass: 'bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/30',
-    dotColor: 'bg-violet-500',
-    hexColor: '#7C3AED',
+    colorClass: 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border-cyan-500/30',
+    dotColor: 'bg-cyan-600',
+    hexColor: '#0891B2',
     icon: (size = 18, weight = "duotone") => <PhosphorIcons.ClipboardText size={size} weight={weight} />,
     description: 'Site inspection assessment completed.'
   },

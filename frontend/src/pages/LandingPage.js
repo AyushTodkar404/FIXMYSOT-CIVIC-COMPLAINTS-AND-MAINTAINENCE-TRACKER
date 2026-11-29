@@ -10,25 +10,22 @@ const ISSUE_CATEGORIES = [
   { icon: <PhosphorIcons.Trash size={18} weight="duotone" />, label: 'Garbage', color: 'bg-rose-50 dark:bg-rose-950/30 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-900/50' },
   { icon: <PhosphorIcons.Lightbulb size={18} weight="duotone" />, label: 'Street Light', color: 'bg-yellow-50 dark:bg-yellow-950/30 text-yellow-800 dark:text-yellow-300 border-yellow-200 dark:border-yellow-900/50' },
   { icon: <PhosphorIcons.Drop size={18} weight="duotone" />, label: 'Sewage', color: 'bg-sky-50 dark:bg-sky-950/30 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-900/50' },
-  { icon: <PhosphorIcons.Lightning size={18} weight="duotone" />, label: 'Electrical', color: 'bg-violet-50 dark:bg-violet-950/30 text-violet-800 dark:text-violet-300 border-violet-200 dark:border-violet-900/50' },
+  { icon: <PhosphorIcons.Lightning size={18} weight="duotone" />, label: 'Electrical', color: 'bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border-stone-200 dark:border-stone-700' },
   { icon: <PhosphorIcons.Tree size={18} weight="duotone" />, label: 'Park Maintenance', color: 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900/50' },
 ];
 
 const WORKFLOW_STEPS = [
   {
-    step: '01',
     icon: <PhosphorIcons.MapPin size={24} weight="duotone" />,
     title: 'Pin & Describe',
     desc: 'Capture the spot with your phone or browser. Attach photo evidence, speak or type the description, and confirm location on the interactive map.',
   },
   {
-    step: '02',
     icon: <PhosphorIcons.Buildings size={24} weight="duotone" />,
     title: 'Municipal Action',
     desc: 'Assigned municipal departments schedule inspection and deploy crews. Every status change logs transparent timestamped updates.',
   },
   {
-    step: '03',
     icon: <PhosphorIcons.CheckCircle size={24} weight="duotone" />,
     title: 'Citizen Verification',
     desc: 'Once work is marked complete with officer after-photos, the original reporter verifies the resolution before closing the complaint permanently.',
@@ -152,61 +149,57 @@ export const LandingPage = () => {
               </div>
             </div>
 
-            {/* Right Column: Grounded Civic Overview Card */}
+            {/* Right Column: Civic Accountability Summary */}
             <div className="lg:col-span-5">
-              <div className="bg-stone-100 dark:bg-stone-800/60 rounded-2xl border border-stone-200 dark:border-stone-700 p-6 shadow-sm">
+              <div className="bg-stone-100 dark:bg-stone-800/60 rounded-2xl border border-stone-200 dark:border-stone-700 p-6">
                 <div className="flex items-center justify-between pb-4 border-b border-stone-200 dark:border-stone-700 mb-5">
                   <div className="flex items-center gap-2.5">
                     <span className="p-2 rounded-lg bg-emerald-800 text-white">
                       <PhosphorIcons.MapPin size={20} weight="fill" />
                     </span>
                     <div>
-                      <h3 className="font-bold text-sm text-stone-900 dark:text-white">Active Civic Tracking</h3>
-                      <p className="text-xs text-stone-500">Live community feed</p>
+                      <h3 className="font-bold text-sm text-stone-900 dark:text-white">Verified Civic Workflow</h3>
+                      <p className="text-xs text-stone-500">End-to-end public audit trail</p>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 text-xs font-semibold rounded-md bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-300">
-                    Transparent
-                  </span>
                 </div>
 
-                {/* Sample issue cards representing real workflows */}
                 <div className="space-y-3">
                   <div className="p-3.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700/80">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-semibold text-stone-900 dark:text-white">Main Street Pothole</span>
-                      <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-xs font-semibold text-stone-900 dark:text-white">1. Geotagged Submission</span>
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                        Submitted
+                      </span>
+                    </div>
+                    <p className="text-xs text-stone-500">Before-photo, map coordinates, and voice or text notes</p>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700/80">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-xs font-semibold text-stone-900 dark:text-white">2. Field Inspection &amp; Repair</span>
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
                         Work Completed
                       </span>
                     </div>
-                    <p className="text-xs text-stone-500">Assigned: Roads Department · Awaiting Citizen Verification</p>
+                    <p className="text-xs text-stone-500">Department assignment with timestamped officer after-photos</p>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700/80">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-semibold text-stone-900 dark:text-white">Broken Street Light at 4th Ave</span>
-                      <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-                        Inspection Scheduled
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-xs font-semibold text-stone-900 dark:text-white">3. Reporter Sign-Off</span>
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                        Closed
                       </span>
                     </div>
-                    <p className="text-xs text-stone-500">Assigned: Electrical Division · Crew scheduled for Monday</p>
-                  </div>
-
-                  <div className="p-3.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700/80">
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-semibold text-stone-900 dark:text-white">Overflowing Waste Container</span>
-                      <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
-                        Assigned
-                      </span>
-                    </div>
-                    <p className="text-xs text-stone-500">Assigned: Sanitation Wing · Ticket dispatched</p>
+                    <p className="text-xs text-stone-500">Only the original citizen reporter can verify and close</p>
                   </div>
                 </div>
 
                 <div className="mt-5 pt-4 border-t border-stone-200 dark:border-stone-700 flex items-center justify-between text-xs text-stone-500">
                   <span>Open to all residents</span>
                   <Link to="/explore" className="text-emerald-800 dark:text-emerald-400 font-semibold hover:underline">
-                    Explore live complaints &rarr;
+                    Explore city map &rarr;
                   </Link>
                 </div>
               </div>
@@ -219,8 +212,8 @@ export const LandingPage = () => {
       {/* How It Works Section */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-xs font-bold text-emerald-850 dark:text-emerald-400 uppercase tracking-widest mb-2">
-            The Three-Step Resolution Loop
+          <p className="text-xs font-semibold text-emerald-800 dark:text-emerald-400 tracking-wide mb-2">
+            Three-Step Resolution Loop
           </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-950 dark:text-white tracking-tight">
             How Complaints Get Fixed
@@ -231,19 +224,14 @@ export const LandingPage = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {WORKFLOW_STEPS.map((item) => (
+          {WORKFLOW_STEPS.map((item, idx) => (
             <div
-              key={item.step}
+              key={idx}
               className="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 p-8 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="p-3 bg-stone-100 dark:bg-stone-800 rounded-xl text-emerald-800 dark:text-emerald-400">
-                    {item.icon}
-                  </div>
-                  <span className="text-2xl font-black text-stone-300 dark:text-stone-700">
-                    {item.step}
-                  </span>
+                <div className="mb-6 inline-flex p-3 bg-stone-100 dark:bg-stone-800 rounded-xl text-emerald-800 dark:text-emerald-400">
+                  {item.icon}
                 </div>
                 <h3 className="text-xl font-bold text-stone-950 dark:text-white mb-2">{item.title}</h3>
                 <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">{item.desc}</p>
@@ -257,8 +245,8 @@ export const LandingPage = () => {
       <section className="border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="text-xs font-bold text-emerald-850 dark:text-emerald-400 uppercase tracking-widest mb-2">
-              Platform Features
+            <p className="text-xs font-semibold text-emerald-800 dark:text-emerald-400 tracking-wide mb-2">
+              Platform Capabilities
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-950 dark:text-white tracking-tight">
               Built for Community Action

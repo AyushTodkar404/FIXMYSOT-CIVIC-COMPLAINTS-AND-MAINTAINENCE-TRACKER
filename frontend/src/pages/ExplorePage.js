@@ -300,7 +300,7 @@ export const ExplorePage = () => {
                       className="w-full h-48 object-cover"
                     />
                   ) : (
-                    <div className="w-full h-48 bg-gradient-to-br from-stone-100 to-stone-200 dark:from-stone-900 dark:to-stone-800 flex items-center justify-center text-stone-400 dark:text-stone-600">
+                    <div className="w-full h-48 bg-stone-100 dark:bg-stone-900 flex items-center justify-center text-stone-400 dark:text-stone-600">
                       {getCategoryIcon(issue.category)}
                     </div>
                   )}
@@ -310,7 +310,7 @@ export const ExplorePage = () => {
                         <h3 className="font-bold text-stone-900 dark:text-white text-base leading-snug line-clamp-1">{issue.title}</h3>
                         <StatusBadge status={issue.status} size="sm" />
                       </div>
-                      <p className="text-xs text-stone-550 dark:text-stone-400 mb-4 line-clamp-2 leading-relaxed font-medium">{issue.description}</p>
+                      <p className="text-xs text-stone-500 dark:text-stone-400 mb-4 line-clamp-2 leading-relaxed font-medium">{issue.description}</p>
                     </div>
                     <div className="flex items-center justify-between text-[10px] text-stone-400 dark:text-stone-500 font-bold uppercase tracking-wider">
                       <span className="flex items-center">

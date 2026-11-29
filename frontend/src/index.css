@@ -245,6 +245,7 @@ code {
 html {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
 }
 
 /* Ensure smooth touch inertial scrolling on iOS WebKit */
@@ -275,4 +276,12 @@ body {
 .min-h-screen-safe {
     min-height: 100vh;
     min-height: 100dvh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

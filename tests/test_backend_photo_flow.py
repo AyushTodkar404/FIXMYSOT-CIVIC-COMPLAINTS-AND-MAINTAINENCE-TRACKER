@@ -273,3 +273,25 @@ async def test_require_admin_passkey_enforcement(monkeypatch):
     assert result["role"] == "admin"
 
 
+def test_security_headers_and_auth_rate_limit(monkeypatch):
+    """Verify security headers middleware and sliding-window auth rate limiting."""
+    from fastapi.testclient import TestClient
+
+    monkeypatch.setattr(server, "init_db_and_admin", AsyncMock())
+    server._auth_rate_buckets.clear()
+
+    with TestClient(server.app) as client:
+        res = client.get("/api/health")
+        assert res.headers.get("x-content-type-options") == "nosniff"
+        assert res.headers.get("x-frame-options") == "SAMEORIGIN"
+        assert res.headers.get("referrer-policy") == "strict-origin-when-cross-origin"
+        assert "geolocation=(self)" in res.headers.get("permissions-policy", "")
+
+        # Simulate exhausted bucket for a single IP
+        server._auth_rate_buckets["testclient"] = [server.time.monotonic()] * 30
+        limited = client.post("/api/auth/login", json={"email": "a@b.com", "password": "x"})
+        assert limited.status_code == 429
+    server._auth_rate_buckets.clear()
+
+
+
